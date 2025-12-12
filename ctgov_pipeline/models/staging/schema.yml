@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: ctgov_schema
+    description: \"Raw data from ClinicalTrials.gov API\"
+    tables:
+      - name: raw_ctgov__studies
+        description: \"Raw JSON data from clinical trials API\"
+        columns:
+          - name: raw_json 
+            description: \"Complete JSON payload from API response\"
+models:
+  - name: stg_ctgov__studies
+    description: "Staging model that flattens raw clinical trials JSON data into tabular format for downstream analysis"
+    columns:
+      - name: nct_id
+        description: "National Clinical Trial identifier - unique identifier for each study"
+        tests:
+          - not_null
+          - unique
+      - name: overall_status  
+        description: "Current overall status of the clinical trial"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['COMPLETED', 'TERMINATED', 'WITHDRAWN', 'SUSPENDED', 'ACTIVE_NOT_RECRUITING', 'RECRUITING', 'NOT_YET_RECRUITING']
+      - name: sponsor_class
+        description: "Classification of the lead sponsor (e.g., INDUSTRY, NIH, OTHER_GOV, OTHER)"
+        tests:
+          - not_null
+      - name: phase
+        description: "Clinical trial phase"
+        tests:
+          - accepted_values:
+              values: ['PHASE2', 'PHASE3']
+      - name: first_submitted_date
+        description: "Date when the study was first submitted to ClinicalTrials.gov"
+        tests:
+          - not_null

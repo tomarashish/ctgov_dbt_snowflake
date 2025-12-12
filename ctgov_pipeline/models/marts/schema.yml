@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: ctgov_analytics
+    description: "Analysis of clinical trial outcomes by sponsor class, with focus on early termination rates and completion statistics"
+    columns:
+      - name: sponsor_class
+        description: "Classification of the lead sponsor organization"
+        tests:
+          - not_null
+          - unique
+      - name: total_trials
+        description: "Total number of trials for this sponsor class"
+        tests:
+          - not_null
+      - name: total_closed_trials
+        description: "Number of trials that have reached a final status (completed or early stopped)"
+        tests:
+          - not_null
+      - name: early_stopped_trials  
+        description: "Number of trials that ended early (terminated, withdrawn, or suspended)"
+        tests:
+          - not_null
+      - name: completed_trials
+        description: "Number of trials that completed successfully"
+        tests:
+          - not_null
+      - name: early_stop_rate
+        description: "Proportion of closed trials that stopped early (between 0 and 1)"
+        tests:
+          - not_null
+          - early_stop_rate_bounds
+      - name: calculated_at
+        description: "Timestamp when these metrics were calculated"
+        tests:
+          - not_null
